@@ -6,28 +6,37 @@
 # ----------------------------------
 title: "[!] Title of your game"  # Le titre tel qu'il apparaîtra lors de la présentation
 abstract: "In this game, you play as a hero who must save the world from impending doom." # Résumé de votre jeu
-team:  "[!] Name of your dev team"  # Le nom de votre équipe tel qu'il apparaîtra à la présentation
-motto: "Yeah, well, you know, that's just, like, your opinion, man." # Le slogan de votre équipe
-members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
+team:  "Groupe B"
+motto: "MY NAME IS N-"
+members:  # Liste des membres de l'équipe
   # --- Premier membre ---
-  - firstname: "[!] First Name"   # Prénom
-    lastname: "[!] Last Name"     # Nom
-    nickname: "Nickname"          # Pseudo
-    group: "[!] INF_Sx_yZ"        # Groupe de TP (Ex : INF_S2_3A)
-    bestgame: "Target Renegade"   # Jeu préféré de tous les temps
-    momentgame: "Jupyter"         # Jeu préféré du moment
-    ostgame: "Save The Poulettes" # Bande son / musique de jeu vidéo préférée
-    character: "Fruity Franck"    # Personnage de jeu vidéo préféré
+  - firstname: "Ruddy"
+    lastname: "Gobillard"
+    nickname: "rainbow51"
+    group: "INF_S3_1B"
+    bestgame: "Terraria"
+    momentgame: "Lethal Company"
+    ostgame: "ULTRAKILL / Doom Eternal"
+    character: "Doom Guy / Doom Slayer"
   # --- Deuxième membre ---
-  - firstname: "[!]First Name"             # Prénom
-    lastname: "[!]Last Name"               # Nom
-    nickname: "Nickname"                   # Pseudo
-    group: "[!]INF_Sx_yZ"                  # Groupe de TP (Ex : INF_S4_2B)
-    bestgame: "Frogger"                    # Jeu préféré de tous les temps
-    momentgame: "Didier Gillard Simulator" # Jeu préféré du moment
-    ostgame: "Arkanoid Ending theme"       # Bande son / musique de jeu vidéo préférée
-    character: "The square"                # Personnage préféré
-engine: "Unity" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Unity" "Unreal" "Custom/Python" "Custom/Javascript")
+  - firstname: "Khalil"
+    lastname: "El Kadiri"
+    nickname: "gameking773"
+    group: "INF_S3_1B"
+    bestgame: "Cyberpunk 2077 / Citizen Sleeper 2"
+    momentgame: "BombRush Cyberfunk"
+    ostgame: "Clair Obscur : Expedition 33 / ULTRAKILL"
+    character: "Johnny Silverhand"
+  # --- Troisième membre ---
+  - firstname: "Hugo"
+    lastname: "Cailliez"
+    nickname: "ht06"
+    group: "INF_S3_1A"
+    bestgame: "Splatoon"
+    momentgame: "Pokémon Légendes Z-A"
+    ostgame: "Minecraft"
+    character: "Kirby"
+engine: "Godot"
 credits:
   - audio: "self production"                          # Audio
   - graphics: "self production"                       # Graphismes
