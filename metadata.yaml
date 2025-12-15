@@ -24,7 +24,7 @@ members:  # Liste des membres de l'équipe
     nickname: "gameking773"
     group: "INF_S3_1B"
     bestgame: "Cyberpunk 2077 / Citizen Sleeper 2"
-    momentgame: "BombRush Cyberfunk"
+    momentgame: "Bomb Rush Cyberfunk"
     ostgame: "Clair Obscur : Expedition 33 / ULTRAKILL"
     character: "Johnny Silverhand"
   # --- Troisième membre ---
@@ -33,7 +33,7 @@ members:  # Liste des membres de l'équipe
     nickname: "ht06"
     group: "INF_S3_1A"
     bestgame: "Splatoon"
-    momentgame: "Pokémon Légendes Z-A"
+    momentgame: "PEAK"
     ostgame: "Minecraft - C418 - Aria Maths"
     character: "Kirby"
 engine: "Godot"
