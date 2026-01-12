@@ -6,12 +6,13 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_33cqm"]
 albedo_texture = ExtResource("2_dbls1")
 heightmap_scale = 16.0
-uv1_scale = Vector3(50, 50, 50)
+uv1_scale = Vector3(50, 30, 50)
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_n4st5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5kiuu"]
+size = Vector3(22, 1, 22)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5kiuu"]
 sky_top_color = Color(0.0784213, 0.69437915, 0.99999994, 1)
@@ -29,9 +30,9 @@ sky = SubResource("Sky_dbls1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10154796, 1.6239493, 0)
 
 [node name="baseplate-debug" type="StaticBody3D" parent="."]
-transform = Transform3D(22, 0, 0, 0, 0.256, 0, 0, 0, 22, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="baseplate-debug"]
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_33cqm")
 mesh = SubResource("BoxMesh_n4st5")
 
