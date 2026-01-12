@@ -2,12 +2,15 @@ extends CharacterBody3D
 
 @onready var camera_top: Camera3D = $"camera-top"
 @onready var camera_side: Camera3D = $"camera-side"
+@onready var sprite: AnimatedSprite3D = $sprite
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const SPEED:int = 5
 const SPEED_FRICTION:float = 1.0
 const JUMP_VELOCITY:float = 4.5
 
 var state_is2d:bool = true
+var look_left:bool = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -21,13 +24,30 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("move-left", "move-right", "move-up", "move-down")
 	
+	# mouvement du joueur si 2d ou 3d
 	if state_is2d:
 		# translation mouvements gauche/droite à haut/bas
 		input_dir.y = -input_dir.x
 		# cancel des mouvements haut/bas
 		input_dir.x = 0
-		
 	
+	# flip du sprite du joueur (à gauche ou à droite)
+	if input_dir.y == 1: # plr va à gauche
+		look_left = true
+	elif input_dir.y == -1: # plr va à droite
+		look_left = false
+	
+	# handle animation du joueur
+	if not is_on_floor():
+		animation_player.play('airborne')
+	elif velocity != Vector3(0.0, 0.0, 0.0):
+		animation_player.play('run')
+	else:
+		animation_player.play('idle')
+	
+	sprite.flip_h = look_left
+	
+	# mouvement du joueur
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
 	if direction:

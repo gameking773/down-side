@@ -1,17 +1,215 @@
-[gd_scene load_steps=6 format=3 uid="uid://dxrd2omu8ts2v"]
+[gd_scene load_steps=19 format=3 uid="uid://dxrd2omu8ts2v"]
 
 [ext_resource type="Script" uid="uid://cgn7ihbhgsx0k" path="res://script/player.gd" id="1_xo3ru"]
+[ext_resource type="Texture2D" uid="uid://drahpjmdrixmq" path="res://asset/base-plr.png" id="2_hjaqi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4qnqm"]
 size = Vector3(1, 2, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_xo3ru"]
+[sub_resource type="Animation" id="Animation_hjaqi"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo3ru"]
-albedo_color = Color(1, 0, 0, 1)
+[sub_resource type="Animation" id="Animation_fvtld"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
 
-[sub_resource type="BoxMesh" id="BoxMesh_xo3ru"]
-material = SubResource("StandardMaterial3D_xo3ru")
+[sub_resource type="Animation" id="Animation_ct4mp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+
+[sub_resource type="Animation" id="Animation_s4jxa"]
+resource_name = "airborne"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"airborne"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ct4mp"]
+_data = {
+&"RESET": SubResource("Animation_ct4mp"),
+&"airborne": SubResource("Animation_s4jxa"),
+&"idle": SubResource("Animation_hjaqi"),
+&"run": SubResource("Animation_fvtld")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh5ij"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(0, 58, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp4bs"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(22, 58, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(44, 58, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1ry8"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(0, 29, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlg7c"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(22, 29, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpk70"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(44, 29, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwcet"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(0, 0, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll5lq"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(22, 0, 22, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17rxn"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(44, 0, 22, 29)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fvtld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh5ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp4bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2vtq")
+}],
+"loop": true,
+"name": &"airborne",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1ry8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlg7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpk70")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwcet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll5lq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17rxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll5lq")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
 
 [node name="player" type="CharacterBody3D"]
 script = ExtResource("1_xo3ru")
@@ -26,9 +224,14 @@ current = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_4qnqm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_xo3ru")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ct4mp")
+}
 
-[node name="frontmesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(-1.5828777e-08, 0, 0.5272306, 0, 0.28662556, 0, -0.36212015, 0, -2.3045981e-08, -0.028062046, 0.49685454, -0.36174685)
-mesh = SubResource("BoxMesh_xo3ru")
+[node name="sprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(-3.059797e-07, 0, 7, 0, 7, 0, -7, 0, -3.059797e-07, 0, 0, 0)
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_fvtld")
+animation = &"run"
+autoplay = "idle"
