@@ -2,7 +2,9 @@ extends CharacterBody3D
 
 @onready var camera_top: Camera3D = $"camera-top"
 @onready var camera_side: Camera3D = $"camera-side"
+
 @onready var sprite: AnimatedSprite3D = $sprite
+@onready var sprite_top: AnimatedSprite3D = $"sprite_top"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const SPEED:int = 5
@@ -53,6 +55,10 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
+		
+		# rotation du joueur top down en fonction de là ou le joueur va
+		if not state_is2d:
+			sprite_top.rotation.y = atan2(direction.x, direction.z) + deg_to_rad(180)
 	else:
 		velocity.x = move_toward(velocity.x, 0, 1/SPEED_FRICTION)
 		velocity.z = move_toward(velocity.z, 0, 1/SPEED_FRICTION)
@@ -65,6 +71,8 @@ func _input(_event: InputEvent) -> void:
 		state_is2d = !state_is2d
 		camera_top.current = !state_is2d
 		camera_side.current = state_is2d
+		sprite.visible = state_is2d
+		sprite_top.visible = !state_is2d
 	
 	# DEBUG : ferme la fenêtre pour (aller plus vite)
 	if Input.is_action_just_pressed("debug-leave"):

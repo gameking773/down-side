@@ -1,8 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://bklpe4hymradw"]
+[gd_scene load_steps=9 format=3 uid="uid://bklpe4hymradw"]
 
 [ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_5kiuu"]
 [ext_resource type="Texture2D" uid="uid://b3vl55p5gnic2" path="res://asset/baseplate.png" id="2_dbls1"]
-[ext_resource type="PackedScene" uid="uid://cxouxx5dfkja8" path="res://scene/main_menu.tscn" id="3_33cqm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_33cqm"]
 albedo_texture = ExtResource("2_dbls1")
@@ -45,5 +44,3 @@ environment = SubResource("Environment_33cqm")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(-0.772357, 0, 0.63518906, 0.59079564, 0.36728057, 0.71837693, -0.23329261, 0.93011045, -0.2836717, 3.4166787, 4.977636, 4.7683716e-07)
-
-[node name="main-menu" parent="." instance=ExtResource("3_33cqm")]
