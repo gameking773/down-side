@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://bklpe4hymradw"]
+
+[ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_5kiuu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_n4st5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5kiuu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5kiuu"]
+sky_top_color = Color(0.0784213, 0.69437915, 0.99999994, 1)
+
+[sub_resource type="Sky" id="Sky_dbls1"]
+sky_material = SubResource("ProceduralSkyMaterial_5kiuu")
+
+[sub_resource type="Environment" id="Environment_33cqm"]
+background_mode = 2
+sky = SubResource("Sky_dbls1")
+
+[node name="game" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_5kiuu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10154796, 1.6239493, 0)
+
+[node name="baseplate-debug" type="StaticBody3D" parent="."]
+transform = Transform3D(22.545, 0, 0, 0, 0.265, 0, 0, 0, 22.83, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="baseplate-debug"]
+mesh = SubResource("BoxMesh_n4st5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="baseplate-debug"]
+shape = SubResource("BoxShape3D_5kiuu")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94147056, 0.33709526, 0, -0.33709526, 0.94147056, 1.2416167, 4.320393, 4.8547535)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_33cqm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.772357, 0, 0.63518906, 0.59079564, 0.36728057, 0.71837693, -0.23329261, 0.93011045, -0.2836717, 3.4166787, 4.977636, 4.7683716e-07)

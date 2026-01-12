@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxrd2omu8ts2v"]
+
+[ext_resource type="Script" uid="uid://cgn7ihbhgsx0k" path="res://script/player.gd" id="1_xo3ru"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4qnqm"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xo3ru"]
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_xo3ru")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_4qnqm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_xo3ru")
