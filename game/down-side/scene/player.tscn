@@ -1,11 +1,91 @@
-[gd_scene load_steps=22 format=3 uid="uid://dxrd2omu8ts2v"]
+[gd_scene load_steps=24 format=3 uid="uid://dxrd2omu8ts2v"]
 
 [ext_resource type="Script" uid="uid://cgn7ihbhgsx0k" path="res://script/player.gd" id="1_xo3ru"]
 [ext_resource type="Texture2D" uid="uid://drahpjmdrixmq" path="res://asset/base-plr.png" id="2_hjaqi"]
 [ext_resource type="Texture2D" uid="uid://tugsj0crhpkk" path="res://asset/base-plr-top.png" id="3_fvtld"]
+[ext_resource type="Texture2D" uid="uid://dyag5a7lv7a55" path="res://asset/ocarina.png" id="4_ct4mp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4qnqm"]
 size = Vector3(1, 2, 1)
+
+[sub_resource type="Animation" id="Animation_ct4mp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ocarina:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ocarina:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.16177493, -0.14682114, -0.36906976)]
+}
+
+[sub_resource type="Animation" id="Animation_s4jxa"]
+resource_name = "airborne"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"airborne"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
 
 [sub_resource type="Animation" id="Animation_hjaqi"]
 resource_name = "idle"
@@ -65,19 +145,20 @@ tracks/1/keys = {
 "values": [&"run"]
 }
 
-[sub_resource type="Animation" id="Animation_ct4mp"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_oh5ij"]
+resource_name = "ocarina"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:frame")
+tracks/0/path = NodePath("ocarina:modulate:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0]
+"values": [1.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -91,33 +172,29 @@ tracks/1/keys = {
 "update": 1,
 "values": [&"run"]
 }
-
-[sub_resource type="Animation" id="Animation_s4jxa"]
-resource_name = "airborne"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"airborne"]
+"values": [1]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("sprite:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [0, 1, 2]
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ocarina:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.16177493, -0.14682114, -0.36906976), Vector3(0.16177493, 0.25470674, -0.40947825)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ct4mp"]
@@ -125,6 +202,7 @@ _data = {
 &"RESET": SubResource("Animation_ct4mp"),
 &"airborne": SubResource("Animation_s4jxa"),
 &"idle": SubResource("Animation_hjaqi"),
+&"ocarina": SubResource("Animation_oh5ij"),
 &"run": SubResource("Animation_fvtld")
 }
 
@@ -258,3 +336,10 @@ visible = false
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_s4jxa")
 animation = &"idle"
+
+[node name="ocarina" type="Sprite3D" parent="."]
+transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 0.16177493, -0.14682114, -0.36906976)
+texture_filter = 0
+texture = ExtResource("4_ct4mp")
+
+[connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]

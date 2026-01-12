@@ -14,6 +14,9 @@ const JUMP_VELOCITY:float = 4.5
 var state_is2d:bool = true
 var look_left:bool = false
 
+func _ready() -> void:
+	$ocarina.modulate.a = 0
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -68,11 +71,13 @@ func _physics_process(delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	# switch de la 2d - 3d et vice versa
 	if Input.is_action_just_pressed("ocarina"):
+		animation_player.play("ocarina") # le changement est trop rapide faudrait faire un await ou qlq chose
 		state_is2d = !state_is2d
 		camera_top.current = !state_is2d
 		camera_side.current = state_is2d
 		sprite.visible = state_is2d
 		sprite_top.visible = !state_is2d
+		
 	
 	# DEBUG : ferme la fenêtre pour (aller plus vite)
 	if Input.is_action_just_pressed("debug-leave"):
