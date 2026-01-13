@@ -44,6 +44,7 @@ albedo_texture = ExtResource("4_0a4uc")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a215g"]
 albedo_texture = ExtResource("5_nk78g")
+disable_receive_shadows = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_ebr37"]
 material = SubResource("StandardMaterial3D_a215g")
