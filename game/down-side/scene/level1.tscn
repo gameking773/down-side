@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://cr68gwyuegfsx"]
+[gd_scene load_steps=20 format=3 uid="uid://cr68gwyuegfsx"]
 
 [ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_446fn"]
 [ext_resource type="Texture2D" uid="uid://b3vl55p5gnic2" path="res://asset/baseplate.png" id="2_fwul8"]
 [ext_resource type="Texture2D" uid="uid://bg6n8eachnvdm" path="res://asset/wall_TEMPORARY.jpg" id="3_fwul8"]
 [ext_resource type="Texture2D" uid="uid://bv3nammdfn3nr" path="res://asset/box_TEMPORARY.png" id="4_0a4uc"]
+[ext_resource type="Texture2D" uid="uid://dt3yvsgcx6ete" path="res://asset/black_wall-asset.jpg" id="5_nk78g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4uc"]
 albedo_texture = ExtResource("2_fwul8")
@@ -23,7 +24,7 @@ sky_top_color = Color(0.0784213, 0.69437915, 0.99999994, 1)
 sky_material = SubResource("ProceduralSkyMaterial_ebr37")
 
 [sub_resource type="Environment" id="Environment_3ud3r"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_dbls1")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk78g"]
@@ -40,6 +41,12 @@ material = SubResource("StandardMaterial3D_nk78g")
 albedo_texture = ExtResource("4_0a4uc")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nk78g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a215g"]
+albedo_texture = ExtResource("5_nk78g")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebr37"]
+material = SubResource("StandardMaterial3D_a215g")
 
 [node name="Level1" type="Node3D"]
 
@@ -76,7 +83,7 @@ shape = SubResource("BoxShape3D_0a4uc")
 transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 2, 22)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallLeft"]
-transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+transform = Transform3D(22, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, -11)
 mesh = SubResource("BoxMesh_446fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallLeft"]
@@ -87,7 +94,7 @@ shape = SubResource("BoxShape3D_0a4uc")
 transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 2, -22)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallRight"]
-transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+transform = Transform3D(22, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, -11)
 mesh = SubResource("BoxMesh_446fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallRight"]
@@ -125,20 +132,20 @@ shape = SubResource("BoxShape3D_a215g")
 transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 6, 0, -4, 0, -2.1855694e-08, -11, 8, -11)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallBackground"]
-transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(11, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_446fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallBackground"]
 transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
 shape = SubResource("BoxShape3D_0a4uc")
 
-[node name="WallBackground2" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 6, 0, -4, 0, -2.1855694e-08, 11, 8, -11)
+[node name="WallFront" type="StaticBody3D" parent="."]
+transform = Transform3D(-8.742278e-08, 0, 0.5, 0, 0.2, 0, -2, 0, -2.1855694e-08, 11, 0.5, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WallBackground2"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallFront"]
 transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
-mesh = SubResource("BoxMesh_446fn")
+mesh = SubResource("BoxMesh_ebr37")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WallBackground2"]
-transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallFront"]
+transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.25, 0, 0, 0)
 shape = SubResource("BoxShape3D_0a4uc")
