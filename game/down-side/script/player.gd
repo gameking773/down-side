@@ -67,6 +67,17 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, 1/SPEED_FRICTION)
 
 	move_and_slide()
+	
+	# Pousser les objets
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		if collider is RigidBody3D:
+			var push_dir = -collision.get_normal()
+			push_dir.y = 0
+			
+			collider.apply_central_impulse(Vector3(push_dir.x, push_dir.y, push_dir.z)*2)
 
 func _input(_event: InputEvent) -> void:
 	# switch de la 2d - 3d et vice versa

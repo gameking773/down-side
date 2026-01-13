@@ -1,0 +1,89 @@
+[gd_scene load_steps=17 format=3 uid="uid://cr68gwyuegfsx"]
+
+[ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_446fn"]
+[ext_resource type="Texture2D" uid="uid://b3vl55p5gnic2" path="res://asset/baseplate.png" id="2_fwul8"]
+[ext_resource type="Texture2D" uid="uid://bg6n8eachnvdm" path="res://asset/wall_TEMPORARY.jpg" id="3_fwul8"]
+[ext_resource type="Texture2D" uid="uid://bv3nammdfn3nr" path="res://asset/box_TEMPORARY.png" id="4_0a4uc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4uc"]
+albedo_texture = ExtResource("2_fwul8")
+heightmap_scale = 16.0
+uv1_scale = Vector3(50, 30, 50)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_nk78g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a215g"]
+size = Vector3(22, 1, 22)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ebr37"]
+sky_top_color = Color(0.0784213, 0.69437915, 0.99999994, 1)
+
+[sub_resource type="Sky" id="Sky_dbls1"]
+sky_material = SubResource("ProceduralSkyMaterial_ebr37")
+
+[sub_resource type="Environment" id="Environment_3ud3r"]
+background_mode = 2
+sky = SubResource("Sky_dbls1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk78g"]
+albedo_texture = ExtResource("3_fwul8")
+
+[sub_resource type="BoxMesh" id="BoxMesh_446fn"]
+material = SubResource("StandardMaterial3D_nk78g")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0a4uc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a215g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebr37"]
+albedo_texture = ExtResource("4_0a4uc")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk78g"]
+
+[node name="Level1" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_446fn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10154796, 1.6239493, 0)
+
+[node name="baseplate-debug" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="baseplate-debug"]
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0a4uc")
+mesh = SubResource("BoxMesh_nk78g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="baseplate-debug"]
+shape = SubResource("BoxShape3D_a215g")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3ud3r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.772357, 0, 0.63518906, 0.59079564, 0.36728057, 0.71837693, -0.23329261, 0.93011045, -0.2836717, 3.4166787, 4.977636, 4.7683716e-07)
+
+[node name="Wall" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
+transform = Transform3D(22, 0, 0, 0, 5, 0, 0, 0, 0.5, 0, 1, -11)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+shape = SubResource("BoxShape3D_0a4uc")
+
+[node name="Caisse" type="RigidBody3D" parent="."]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 5.0
+linear_damp = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Caisse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5098472, 1.048271, -5.7974505)
+mesh = SubResource("BoxMesh_a215g")
+surface_material_override/0 = SubResource("StandardMaterial3D_ebr37")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Caisse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5098472, 1.048271, -5.7974505)
+shape = SubResource("BoxShape3D_nk78g")
