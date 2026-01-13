@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://de7apq3fsd3as"]
+
+[ext_resource type="Script" uid="uid://db2rwn0fe7dya" path="res://script/respawn.gd" id="1_djbdl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djbdl"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v47gm"]
+material = SubResource("StandardMaterial3D_djbdl")
+size = Vector3(2, 0.3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_djbdl"]
+size = Vector3(2, 0.3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1kch"]
+size = Vector3(2, 1, 2)
+
+[node name="respawn" type="StaticBody3D"]
+script = ExtResource("1_djbdl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_v47gm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_djbdl")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_u1kch")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

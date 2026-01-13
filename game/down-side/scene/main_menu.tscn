@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cxouxx5dfkja8"]
 
 [ext_resource type="Script" uid="uid://dcknn8n77hep6" path="res://script/button_leave.gd" id="1_3er1b"]
-[ext_resource type="Script" uid="uid://d04od0esqw6jx" path="res://scene/main_menu.gd" id="1_hxu56"]
+[ext_resource type="Script" uid="uid://d04od0esqw6jx" path="res://script/main_menu.gd" id="1_hxu56"]
 
 [node name="main_menu" type="Control"]
 layout_mode = 3
