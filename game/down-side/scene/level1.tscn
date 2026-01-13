@@ -46,14 +46,14 @@ albedo_texture = ExtResource("4_0a4uc")
 [node name="player" parent="." instance=ExtResource("1_446fn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10154796, 1.6239493, 0)
 
-[node name="baseplate-debug" type="StaticBody3D" parent="."]
+[node name="Floor1" type="StaticBody3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="baseplate-debug"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor1"]
 transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="baseplate-debug"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor1"]
 shape = SubResource("BoxShape3D_a215g")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -62,13 +62,13 @@ environment = SubResource("Environment_3ud3r")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(-0.772357, 0, 0.63518906, 0.59079564, 0.36728057, 0.71837693, -0.23329261, 0.93011045, -0.2836717, 3.4166787, 4.977636, 4.7683716e-07)
 
-[node name="Wall" type="StaticBody3D" parent="."]
+[node name="WallToJump" type="StaticBody3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
-transform = Transform3D(22, 0, 0, 0, 5, 0, 0, 0, 0.5, 0, 1, -11)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallToJump"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
 mesh = SubResource("BoxMesh_446fn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallToJump"]
 transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
 shape = SubResource("BoxShape3D_0a4uc")
 
@@ -87,3 +87,25 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ebr37")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Caisse"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5098472, 1.048271, -5.7974505)
 shape = SubResource("BoxShape3D_nk78g")
+
+[node name="Floor2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2"]
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0a4uc")
+mesh = SubResource("BoxMesh_nk78g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2"]
+shape = SubResource("BoxShape3D_a215g")
+
+[node name="WallBackground" type="StaticBody3D" parent="."]
+transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 5, 0, -4, 0, -2.1855694e-08, -11, 0, -11)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallBackground"]
+transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallBackground"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_0a4uc")
