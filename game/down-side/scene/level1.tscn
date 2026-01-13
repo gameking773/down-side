@@ -72,6 +72,28 @@ mesh = SubResource("BoxMesh_446fn")
 transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
 shape = SubResource("BoxShape3D_0a4uc")
 
+[node name="WallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 2, 22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallLeft"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallLeft"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+shape = SubResource("BoxShape3D_0a4uc")
+
+[node name="WallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, 0, 2, -22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallRight"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallRight"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+shape = SubResource("BoxShape3D_0a4uc")
+
 [node name="Caisse" type="RigidBody3D" parent="."]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -100,12 +122,23 @@ mesh = SubResource("BoxMesh_nk78g")
 shape = SubResource("BoxShape3D_a215g")
 
 [node name="WallBackground" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 5, 0, -4, 0, -2.1855694e-08, -11, 0, -11)
+transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 6, 0, -4, 0, -2.1855694e-08, -11, 8, -11)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallBackground"]
 transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("BoxMesh_446fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallBackground"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_0a4uc")
+
+[node name="WallBackground2" type="StaticBody3D" parent="."]
+transform = Transform3D(-1.7484555e-07, 0, 0.5, 0, 6, 0, -4, 0, -2.1855694e-08, 11, 8, -11)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallBackground2"]
+transform = Transform3D(11, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallBackground2"]
 transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 0, 0)
 shape = SubResource("BoxShape3D_0a4uc")
