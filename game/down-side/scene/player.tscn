@@ -360,7 +360,7 @@ script = ExtResource("1_xo3ru")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 6.07, 0)
 
 [node name="camera-side" type="Camera3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 2, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 1, 0)
 current = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
