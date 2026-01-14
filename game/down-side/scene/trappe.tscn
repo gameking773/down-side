@@ -1,17 +1,17 @@
 [gd_scene load_steps=10 format=3 uid="uid://cv1l222mgeqrb"]
 
-[ext_resource type="Script" path="res://script/trappe.gd" id="1_gxp8h"]
+[ext_resource type="Script" uid="uid://cwc186w7rpg1a" path="res://script/trappe.gd" id="1_gxp8h"]
 [ext_resource type="Texture2D" uid="uid://hiryjsafnlc4" path="res://asset/press-e.png" id="2_lo4w5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4vn35"]
-size = Vector3(1, 0.1, 1)
+size = Vector3(2, 0.1, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gxp8h"]
 albedo_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lo4w5"]
 material = SubResource("StandardMaterial3D_gxp8h")
-size = Vector3(1, 0.1, 1)
+size = Vector3(2, 0.1, 2)
 
 [sub_resource type="Animation" id="Animation_lo4w5"]
 length = 0.001
@@ -99,7 +99,7 @@ _data = {
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gxp8h"]
-size = Vector3(2, 0.785, 2)
+size = Vector3(5, 0.8, 5)
 
 [node name="trappe" type="StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
@@ -121,7 +121,7 @@ autoplay = "RESET"
 
 [node name="plr_detector" type="Area3D" parent="."]
 
-[node name="CollisionShape3D$" type="CollisionShape3D" parent="plr_detector"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="plr_detector"]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.62999994, 0)
 shape = SubResource("BoxShape3D_gxp8h")
 
