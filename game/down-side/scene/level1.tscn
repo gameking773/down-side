@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cr68gwyuegfsx"]
+[gd_scene load_steps=22 format=3 uid="uid://cr68gwyuegfsx"]
 
 [ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_446fn"]
 [ext_resource type="Texture2D" uid="uid://b3vl55p5gnic2" path="res://asset/baseplate.png" id="2_fwul8"]
@@ -43,6 +43,18 @@ material = SubResource("StandardMaterial3D_nk78g")
 [sub_resource type="BoxShape3D" id="BoxShape3D_0a4uc"]
 size = Vector3(22.04, 1, 1)
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ebr37"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3ud3r"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kjjd3"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ldwqa"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
 [node name="Level1" type="Node3D"]
 
 [node name="player" parent="." instance=ExtResource("1_446fn")]
@@ -58,6 +70,17 @@ mesh = SubResource("BoxMesh_nk78g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor1"]
 shape = SubResource("BoxShape3D_a215g")
 
+[node name="Floor3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor3"]
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0a4uc")
+mesh = SubResource("BoxMesh_nk78g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor3"]
+shape = SubResource("BoxShape3D_a215g")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3ud3r")
 
@@ -69,11 +92,22 @@ omni_attenuation = -0.26
 [node name="WallToJump" type="StaticBody3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallToJump"]
-transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 0.5, 0, 1, -11)
+transform = Transform3D(22, 0, 0, 0, 9, 0, 0, 0, 0.5, 0, -2, -11)
 mesh = SubResource("BoxMesh_446fn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallToJump"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -11)
+transform = Transform3D(1, 0, 0, 0, 8, 0, 0, 0, 1, 0, -2, -11)
+shape = SubResource("BoxShape3D_0a4uc")
+
+[node name="WallToJump2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallToJump2"]
+transform = Transform3D(22, 0, 0, 0, 9, 0, 0, 0, 0.5, 0, -2, -8)
+mesh = SubResource("BoxMesh_446fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallToJump2"]
+transform = Transform3D(1, 0, 0, 0, 8, 0, 0, 0, 1, 0, -2, -11)
 shape = SubResource("BoxShape3D_0a4uc")
 
 [node name="Caisse" parent="." instance=ExtResource("4_0a4uc")]
@@ -86,51 +120,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4975126, 0.52963185, -1.02
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_1"]
-transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10.5, 0, 0, -5.75)
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, -6)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_1"]
-shape = SubResource("BoxShape3D_a215g")
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, -6)
+shape = SubResource("ConcavePolygonShape3D_ebr37")
 
 [node name="Floor2_2" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_2"]
-transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10.5, 0, 0, 5.75)
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 6)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_2"]
-shape = SubResource("BoxShape3D_a215g")
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 6)
+shape = SubResource("ConcavePolygonShape3D_3ud3r")
 
 [node name="Floor2_3" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_3"]
-transform = Transform3D(10.5, 0, 0, 0, 1, 0, 0, 0, 2, 5.75, 0, 0)
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_3"]
-shape = SubResource("BoxShape3D_a215g")
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_kjjd3")
 
 [node name="Floor2_4" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_4"]
-transform = Transform3D(10.5, 0, 0, 0, 1, 0, 0, 0, 2, -5.75, 0, 0)
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, -6, 0, 0)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_4"]
-shape = SubResource("BoxShape3D_a215g")
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, -6, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_ldwqa")
 
 [node name="killzone" parent="." instance=ExtResource("6_a215g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.988832, 2.0669632, -3.8639035)
 
 [node name="jumppad" parent="." instance=ExtResource("8_3ud3r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43685174, -4.139224)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, -22)
 
 [node name="trappe" parent="." instance=ExtResource("5_nk78g")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 2.5, -21.75)
