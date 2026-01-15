@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://brdddpxvhvw3k"]
 
-[ext_resource type="Script" uid="uid://ct1iyi1wmt34a" path="res://script/killzone.gd" id="1_klnym"]
+[ext_resource type="Script" path="res://script/killzone.gd" id="1_klnym"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_klnym"]
 albedo_color = Color(1, 0, 0, 1)

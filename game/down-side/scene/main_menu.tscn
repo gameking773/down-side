@@ -64,4 +64,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="button_down" from="button_play" to="." method="_on_button_play_button_down"]
+[connection signal="pressed" from="button_play" to="." method="_on_button_play_pressed"]
 [connection signal="button_down" from="button_leave" to="button_leave" method="_on_button_down"]
+[connection signal="pressed" from="button_leave" to="." method="_on_button_leave_pressed"]
