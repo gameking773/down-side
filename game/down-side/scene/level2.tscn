@@ -1,11 +1,10 @@
-[gd_scene load_steps=18 format=3 uid="uid://3e27yj1yb0ss"]
+[gd_scene load_steps=17 format=3 uid="uid://3e27yj1yb0ss"]
 
 [ext_resource type="PackedScene" uid="uid://dxrd2omu8ts2v" path="res://scene/player.tscn" id="1_lnov8"]
 [ext_resource type="Texture2D" uid="uid://b3vl55p5gnic2" path="res://asset/baseplate.png" id="2_kj7ci"]
 [ext_resource type="PackedScene" uid="uid://ecthmghoe6a" path="res://scene/caisse.tscn" id="3_yilmc"]
 [ext_resource type="PackedScene" uid="uid://brdddpxvhvw3k" path="res://scene/killzone.tscn" id="4_epjhv"]
 [ext_resource type="PackedScene" uid="uid://cpumtw4mnfsn3" path="res://scene/jumppad.tscn" id="5_vwck2"]
-[ext_resource type="PackedScene" uid="uid://cv1l222mgeqrb" path="res://scene/trappe.tscn" id="6_68ptg"]
 [ext_resource type="PackedScene" uid="uid://dhhgghfa4f0l1" path="res://scene/finDuNiveau.tscn" id="7_cmtua"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4uc"]
@@ -61,7 +60,7 @@ mesh = SubResource("BoxMesh_nk78g")
 shape = SubResource("BoxShape3D_a215g")
 
 [node name="Floor3" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42691708, -61.02968)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor3"]
 transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
@@ -71,11 +70,22 @@ mesh = SubResource("BoxMesh_nk78g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor3"]
 shape = SubResource("BoxShape3D_a215g")
 
+[node name="Floor4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.5313334, -61.02968)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor4"]
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0a4uc")
+mesh = SubResource("BoxMesh_nk78g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor4"]
+shape = SubResource("BoxShape3D_a215g")
+
 [node name="WallToJump" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.4, 0, 1, -1.7484556e-08, 0, -2, -11)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.4, 0, 1, -1.7484556e-08, 0, -3.5554092, -50.466503)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallToJump"]
-transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
+transform = Transform3D(22, 0, 0, 0, 1, -2.842171e-14, 0, 0, 22, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
@@ -83,7 +93,7 @@ mesh = SubResource("BoxMesh_nk78g")
 shape = SubResource("BoxShape3D_a215g")
 
 [node name="WallToJump2" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.4, 0, 1, -1.7484556e-08, 0, -2, -32)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.1, 0, 1, -4.371139e-09, 0, -8.2, -40.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallToJump2"]
 transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0)
@@ -105,7 +115,7 @@ omni_attenuation = -0.26
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.529663, 1.6575217, -3.3612351)
 
 [node name="Floor2_1" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.407501, -29.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_1"]
 transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, -5.7)
@@ -113,11 +123,11 @@ material_override = SubResource("StandardMaterial3D_0a4uc")
 mesh = SubResource("BoxMesh_nk78g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_1"]
-transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, -6)
+transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, -6.000002)
 shape = SubResource("ConcavePolygonShape3D_ebr37")
 
 [node name="Floor2_2" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.51)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.5, -51)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_2"]
 transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 6)
@@ -129,7 +139,7 @@ transform = Transform3D(22, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 6)
 shape = SubResource("ConcavePolygonShape3D_3ud3r")
 
 [node name="Floor2_3" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.01, -10)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_3"]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0.3)
@@ -140,8 +150,20 @@ mesh = SubResource("BoxMesh_nk78g")
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_kjjd3")
 
+[node name="Floor2_5" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.7, 0, -21.4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_5"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0.3)
+material_override = SubResource("StandardMaterial3D_0a4uc")
+mesh = SubResource("BoxMesh_nk78g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2_5"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, 6, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_kjjd3")
+
 [node name="Floor2_4" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.01, -21.76)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -21.76)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2_4"]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, -6, 0, 0.3)
@@ -153,12 +175,11 @@ transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 2, -6, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_ldwqa")
 
 [node name="killzone" parent="." instance=ExtResource("4_epjhv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.988832, 2.0669632, -3.8639035)
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 200, 0, -12, -20)
+visible = false
 
 [node name="jumppad" parent="." instance=ExtResource("5_vwck2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, -21.7)
-
-[node name="trappe" parent="." instance=ExtResource("6_68ptg")]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 2.5, -21.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.965881, -6.835268, -48.78667)
 
 [node name="FinDuNiveau" parent="." instance=ExtResource("7_cmtua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7089148, -61.03213)
