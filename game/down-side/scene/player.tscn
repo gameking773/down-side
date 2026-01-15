@@ -1,9 +1,10 @@
-[gd_scene load_steps=24 format=3 uid="uid://dxrd2omu8ts2v"]
+[gd_scene load_steps=29 format=3 uid="uid://dxrd2omu8ts2v"]
 
 [ext_resource type="Script" uid="uid://cgn7ihbhgsx0k" path="res://script/player.gd" id="1_xo3ru"]
 [ext_resource type="Texture2D" uid="uid://drahpjmdrixmq" path="res://asset/base-plr.png" id="2_hjaqi"]
 [ext_resource type="Texture2D" uid="uid://tugsj0crhpkk" path="res://asset/base-plr-top.png" id="3_fvtld"]
 [ext_resource type="Texture2D" uid="uid://dyag5a7lv7a55" path="res://asset/ocarina.png" id="4_ct4mp"]
+[ext_resource type="AudioStream" uid="uid://c0ve8wt1m68jn" path="res://asset/ocarina.mp3" id="5_s4jxa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4qnqm"]
 size = Vector3(1, 2, 1)
@@ -37,7 +38,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ocarina:modulate:a")
+tracks/2/path = NodePath("pivot/ocarina:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -49,7 +50,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("ocarina:position")
+tracks/3/path = NodePath("pivot/ocarina:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -116,46 +117,17 @@ tracks/1/keys = {
 "values": [&"idle"]
 }
 
-[sub_resource type="Animation" id="Animation_fvtld"]
-resource_name = "run"
-length = 0.8
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.6333333),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("sprite:animation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"run"]
-}
-
 [sub_resource type="Animation" id="Animation_oh5ij"]
 resource_name = "ocarina"
-length = 0.5
+length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ocarina:modulate:a")
+tracks/0/path = NodePath("pivot/ocarina:modulate:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.7),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [1.0, 0.0]
@@ -187,14 +159,57 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("ocarina:position")
+tracks/3/path = NodePath("pivot/ocarina:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0.16177493, -0.14682114, -0.36906976), Vector3(0.16177493, 0.25470674, -0.40947825)]
+"values": [Vector3(0.11852825, -0.028657854, -0.72168416), Vector3(0.16177493, 0.22086716, -0.56447476), Vector3(0.16177493, 0.22086716, -0.56447476)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("pivot/ocarina/ocarina sfx")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_fvtld"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ct4mp"]
@@ -294,6 +309,22 @@ animations = [{
 atlas = ExtResource("3_fvtld")
 region = Rect2(0, 0, 20, 10)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
+atlas = ExtResource("3_fvtld")
+region = Rect2(0, 10, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvbb"]
+atlas = ExtResource("3_fvtld")
+region = Rect2(20, 10, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7e8"]
+atlas = ExtResource("3_fvtld")
+region = Rect2(40, 10, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihjo1"]
+atlas = ExtResource("3_fvtld")
+region = Rect2(60, 10, 20, 10)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_s4jxa"]
 animations = [{
 "frames": [{
@@ -303,6 +334,23 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fvbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml7e8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihjo1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 7.0
 }]
 
 [node name="player" type="CharacterBody3D"]
@@ -312,10 +360,15 @@ script = ExtResource("1_xo3ru")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 6.07, 0)
 
 [node name="camera-side" type="Camera3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 2, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 1, 0)
 current = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_4qnqm")
+
+[node name="hitbox_plr" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hitbox_plr"]
 shape = SubResource("BoxShape3D_4qnqm")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -330,16 +383,25 @@ sprite_frames = SubResource("SpriteFrames_fvtld")
 animation = &"run"
 autoplay = "idle"
 
-[node name="sprite_top" type="AnimatedSprite3D" parent="."]
-transform = Transform3D(7, 0, 0, 0, -3.059797e-07, 7, 0, -7, -3.059797e-07, 0, 1.1976259, 0)
+[node name="pivot" type="Node3D" parent="."]
+
+[node name="ocarina" type="Sprite3D" parent="pivot"]
+transform = Transform3D(-1.126116, -3.6288915, 3.2500787, -1.6280687e-07, 3.335785, 3.724587, -4.871536, 0.8388636, -0.75129634, 0.16177493, -0.14682114, -0.36906976)
+texture_filter = 0
+texture = ExtResource("4_ct4mp")
+
+[node name="ocarina sfx" type="AudioStreamPlayer3D" parent="pivot/ocarina"]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -0.07381395, 0.029364228, -0.032354992)
+stream = ExtResource("5_s4jxa")
+volume_db = 42.857
+
+[node name="sprite_top" type="AnimatedSprite3D" parent="pivot"]
+transform = Transform3D(7, 0, 0, 0, -3.059797e-07, 7, 0, -7, -3.059797e-07, 0, 1.0073922, 0)
 visible = false
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_s4jxa")
 animation = &"idle"
-
-[node name="ocarina" type="Sprite3D" parent="."]
-transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 0.16177493, -0.14682114, -0.36906976)
-texture_filter = 0
-texture = ExtResource("4_ct4mp")
+autoplay = "idle"
+frame_progress = 0.9987916
 
 [connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]

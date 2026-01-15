@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://ecthmghoe6a"]
+
+[ext_resource type="Texture2D" uid="uid://bv3nammdfn3nr" path="res://asset/box_TEMPORARY.png" id="1_1npet"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a215g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebr37"]
+albedo_texture = ExtResource("1_1npet")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk78g"]
+
+[node name="Caisse" type="RigidBody3D"]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 5.0
+linear_damp = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_a215g")
+surface_material_override/0 = SubResource("StandardMaterial3D_ebr37")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_nk78g")
