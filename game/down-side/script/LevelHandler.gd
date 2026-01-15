@@ -12,12 +12,14 @@ func load_level(index: int):
 		current_level_index = index
 		get_tree().change_scene_to_file(levels[index])
 	else:
-		print("Félicitations, jeu terminé !")
-		get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+		return_to_menu()
 
 func next_level():
 	load_level(current_level_index + 1)
  
 func restart_level():
 	get_tree().reload_current_scene()
-	
+
+func return_to_menu():
+	current_level_index = 0
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
