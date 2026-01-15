@@ -1,5 +1,11 @@
 extends Area3D
 
+@onready var pizza_node = $Sprite3D
+
+func _ready():
+	if pizza_node:
+		pizza_node.hframes = 1
+		pizza_node.frame = 0
 
 func _on_body_entered(body):
 	if body.name == "player":

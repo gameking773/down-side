@@ -1,18 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhhgghfa4f0l1"]
+[gd_scene load_steps=5 format=3 uid="uid://dhhgghfa4f0l1"]
 
 [ext_resource type="Script" uid="uid://dm6aoq7s7bkdu" path="res://scene/finDuNiveau.gd" id="1_i01g8"]
+[ext_resource type="Texture2D" uid="uid://2soixd654lsu" path="res://asset/pizza.png" id="2_imy3c"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_kjjd3"]
+radius = 0.001
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_e6f45"]
 
 [node name="FinDuNiveau" type="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
 script = ExtResource("1_i01g8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CylinderShape3D_kjjd3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("CylinderMesh_e6f45")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+texture = ExtResource("2_imy3c")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

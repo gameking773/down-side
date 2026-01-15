@@ -182,4 +182,4 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.965881, -6.835268, -48.78667)
 
 [node name="FinDuNiveau" parent="." instance=ExtResource("7_cmtua")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7089148, -61.03213)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.383523, -61.03213)

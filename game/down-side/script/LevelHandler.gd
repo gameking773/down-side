@@ -22,4 +22,4 @@ func restart_level():
 
 func return_to_menu():
 	current_level_index = 0
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scene/main_menu.tscn")
